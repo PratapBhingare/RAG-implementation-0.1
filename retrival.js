@@ -7,6 +7,10 @@ const userInput = "pratap's full name and contact details";
 
 //embedding the user input
 
+const embedding = new CohereEmbeddings({
+  model: "embed-v5.0-fast",
+  apiKey: process.env.COHERE_API_KEY,
+});
 
 const vectors = await embedding.embedQuery(userInput);
 
